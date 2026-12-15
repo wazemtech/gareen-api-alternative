@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Keep the application shell measurable even while route-level UI is loading. */
+html,
+body {
+  min-height: 100%;
+}
+
+@layer base {
+  :root {
+    color-scheme: only light;
+    --palette-white: #ffffff;
+    --palette-black: #000000;
+    --palette-forest: #1f3d2b;
+    --palette-cream: #e8dcc4;
+    --palette-violet: #8b5cf6;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 34% 96%;
+    --secondary-foreground: 145 33% 18%;
+
+    --muted: 38 34% 97%;
+    --muted-foreground: 145 10% 36%;
+
+    --accent: 258 90% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 258 90% 66%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 10% 87%;
+    --input: 145 10% 80%;
+    --ring: 258 90% 66%;
+
+    --radius: 1rem;
+    --ui-radius-control: 10px;
+    --ui-radius-panel: 16px;
+    --ui-radius-dialog: 20px;
+
+    /* One light theme shared by CSS modules and the console controls. */
+    --ui-surface: #fff;
+    --ui-subtle: rgba(232, 220, 196, .18);
+    --ui-hover: rgba(31, 61, 43, .05);
+    --ui-text: #000;
+    --ui-muted: rgba(0, 0, 0, .62);
+    --ui-line: rgba(31, 61, 43, .15);
+    --ui-line-strong: rgba(31, 61, 43, .28);
+    --ui-success: #1f3d2b;
+    --ui-success-bg: rgba(31, 61, 43, .06);
+
+    /* WhatsApp Web Official Theme Tokens */
+    --splashscreen-primary-title: var(--ui-text);
+    --splashscreen-progress-background: var(--ui-line);
+    --splashscreen-progress-primary: #1f3d2b;
+    --splashscreen-secondary-lighter: var(--ui-muted);
+    --splashscreen-startup-background: #fff;
+    --splashscreen-startup-background-rgb: 255, 255, 255;
+    --splashscreen-startup-background-plain: #fff;
+    --splashscreen-startup-content-deemphasized: var(--ui-muted);
+    --splashscreen-startup-icon: #1f3d2b;
+    --wa-bubble-out: #e8dcc4;
+    --wa-bubble-in: #fff;
+    --wa-chat-bg: #faf8f4;
+    --wa-panel-bg: #fff;
+    --wa-header-bg: #fff;
+    --wa-accent: #1f3d2b;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--palette-forest);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--palette-violet);
+}
+
+/* WhatsApp Web visible chat & contacts scrollbars */
+.wa-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-line-strong) transparent;
+}
+.wa-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.wa-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+.wa-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ui-line-strong);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease;
+}
+.wa-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--palette-forest);
+}
+
+

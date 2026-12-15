@@ -1,0 +1,7 @@
+.card { padding: 0 !important; align-self: start; background: var(--ui-subtle) !important; border: 1px solid var(--ui-line) !important; box-shadow: none !important; border-radius:var(--ui-radius-panel); }
+.card svg { color: var(--ui-text); }
+.card button { border-color: var(--ui-line); color: var(--ui-text); background: transparent; height: 36px; }
+.card button:hover { background: var(--ui-success-bg); border-color: var(--ui-text); }
+.card button:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.status { border: 1px solid var(--ui-line) !important; color: var(--ui-text) !important; background: var(--ui-success-bg) !important; font-size: 10px; }
+.card summary { color: var(--ui-text); }

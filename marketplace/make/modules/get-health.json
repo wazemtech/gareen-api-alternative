@@ -1,0 +1,26 @@
+{
+  "name": "get-health",
+  "label": "Get Instance Health",
+  "description": "Check the connection status and health of a Gareen Engine instance.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/health/instances/{{parameters.instanceId}}",
+    "method": "GET",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "help": "The Gareen Engine instance to check",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "send-image",
+  "label": "Send an Image",
+  "description": "Send an image with an optional caption via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/media",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "type": "IMAGE",
+      "mediaUrl": "{{parameters.imageUrl}}",
+      "caption": "{{parameters.caption}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "imageUrl",
+      "type": "url",
+      "label": "Image URL",
+      "help": "Publicly accessible URL of the image (JPG, PNG, WEBP)",
+      "required": true
+    },
+    {
+      "name": "caption",
+      "type": "text",
+      "label": "Caption",
+      "help": "Optional text caption for the image",
+      "required": false
+    }
+  ]
+}

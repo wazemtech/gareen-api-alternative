@@ -1,0 +1,58 @@
+{
+  "name": "send-poll",
+  "label": "Send a Poll",
+  "description": "Send a WhatsApp poll with up to 12 options via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/poll",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "message": "{{parameters.question}}",
+      "options": "{{parameters.options}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "question",
+      "type": "text",
+      "label": "Poll Question",
+      "required": true
+    },
+    {
+      "name": "options",
+      "type": "array",
+      "label": "Poll Options",
+      "help": "Add between 2 and 12 options for the poll",
+      "required": true,
+      "spec": [
+        {
+          "name": "value",
+          "type": "text",
+          "label": "Option"
+        }
+      ]
+    }
+  ]
+}

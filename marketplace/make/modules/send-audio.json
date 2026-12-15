@@ -1,0 +1,45 @@
+{
+  "name": "send-audio",
+  "label": "Send an Audio Message",
+  "description": "Send a voice or audio message via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/media",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "type": "AUDIO",
+      "mediaUrl": "{{parameters.audioUrl}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "audioUrl",
+      "type": "url",
+      "label": "Audio URL",
+      "help": "Publicly accessible URL of the audio file (MP3, OGG, MP4 audio)",
+      "required": true
+    }
+  ]
+}

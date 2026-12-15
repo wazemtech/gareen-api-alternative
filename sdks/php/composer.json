@@ -1,0 +1,6 @@
+{
+  "name": "gareen/sdk",
+  "description": "PHP client for Gareen Engine",
+  "autoload": { "psr-4": { "Gareen\\": "src/" } },
+  "require": { "php": ">=8.1", "guzzlehttp/guzzle": "^7.0" }
+}

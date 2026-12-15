@@ -1,0 +1,46 @@
+{
+  "name": "send-text",
+  "label": "Send a Text Message",
+  "description": "Send a plain WhatsApp text message to a phone number via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/text",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "text": "{{parameters.content}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "help": "Your Gareen Engine instance identifier",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "content",
+      "type": "text",
+      "label": "Message",
+      "help": "The text content to send",
+      "multiline": true,
+      "required": true
+    }
+  ]
+}

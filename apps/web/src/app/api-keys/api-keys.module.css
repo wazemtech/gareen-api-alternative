@@ -1,0 +1,45 @@
+.page { color:var(--ui-text); --line:var(--ui-line); --text-muted:var(--ui-muted); }
+.header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:28px; }
+.header h1 { margin:0; }
+.header p { margin:7px 0 0; font-size:13px; color:var(--text-muted); }
+.header button { flex-shrink:0; }
+.form,.newKey { padding:22px; margin-bottom:28px; border:1px solid var(--line); border-radius:var(--ui-radius-panel); background:var(--ui-subtle); }
+.sectionHeading h2,.newKey h2 { font-size:14px; font-weight:600; margin:0; }
+.sectionHeading p,.newKey p { color:var(--text-muted); font-size:12px; margin:6px 0 20px; }
+.fields { display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:18px; }
+.fields label { display:flex; flex-direction:column; gap:8px; font-size:12px; color:var(--ui-text); }
+.fields input,.fields select { min-width:0; width:100%; padding:10px; background:var(--ui-surface); color:var(--ui-text); border:1px solid var(--line); }
+.actions { display:flex; align-items:center; gap:10px; margin-top:20px; }
+.actions span { font-size:12px; color:var(--text-muted); }
+.newKey { border-color:#8b5cf6; }
+.secret { display:flex; gap:12px; align-items:flex-start; }
+.secret code { word-break:break-all; min-width:0; flex:1; padding:12px; background:var(--ui-surface); border:1px solid var(--line); font-size:13px; border-radius:var(--ui-radius-control); user-select:all; }
+.secret button { flex-shrink:0; gap:7px; }
+.tableHeading { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:12px; }
+.tableHeading h2 { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:600; }
+.tableHeading h2 span { font-size:11px; font-weight:400; color:var(--text-muted); }
+.tableHeading a { display:flex; gap:5px; align-items:center; font-size:12px; color:var(--ui-text); }
+.tableScroll { position:relative; max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:var(--ui-radius-panel); }
+.tableScroll table { min-width:720px; }
+.tableScroll th:first-child,.tableScroll td:first-child { padding-left:16px; }
+.tableScroll td { color:var(--text-muted); }
+.tableScroll strong { display:block; color:var(--ui-text); font-weight:500; font-size:13px; }
+.prefix { display:block; font-size:11px; margin-top:5px; }
+.permission { display:block; margin:3px 0; font-size:11px; }
+.status { display:inline-flex; gap:7px; align-items:center; font-size:11px; }
+.status::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--text-muted); }
+.status[data-active="true"] { color:var(--ui-text); }
+.status[data-active="true"]::before { background:#8b5cf6; }
+.revoke { color:var(--ui-text); font-size:11px; border:1px solid var(--line); border-radius:var(--ui-radius-control); padding:5px 9px; }
+.revoke:hover { border-color:#8b5cf6; }
+.revoke:disabled { opacity:.4; }
+.empty { height:140px; text-align:center; white-space:normal; }
+.integrationNote { display:flex; align-items:center; justify-content:space-between; gap:24px; border-top:1px solid var(--line); margin-top:40px; padding-top:22px; }
+.integrationNote h2 { font-size:12px; font-weight:500; }
+.integrationNote p { font-size:12px; color:var(--text-muted); margin:6px 0 0; line-height:1.6; }
+.integrationNote code { font-size:11px; color:var(--ui-text); padding:12px 14px; border:1px solid var(--line); border-radius:var(--ui-radius-control); white-space:nowrap; }
+.notice { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:12px; margin-bottom:20px; border-left:2px solid #8b5cf6; border-radius:var(--ui-radius-control); background:rgba(139,92,246,.08); color:var(--ui-text); font-size:12px; }
+.notice button { text-decoration:underline; }
+.page a:focus-visible,.page button:focus-visible { outline:2px solid #8b5cf6; outline-offset:3px; }
+@media(max-width:900px) { .fields { grid-template-columns:1fr; } .integrationNote { flex-direction:column; align-items:flex-start; } }
+@media(max-width:640px) { .header { align-items:flex-start; flex-direction:column; gap:14px; } .form,.newKey { padding:16px; } .secret { flex-direction:column; } .secret code { width:100%; } .integrationNote code { white-space:normal; overflow-wrap:anywhere; } }

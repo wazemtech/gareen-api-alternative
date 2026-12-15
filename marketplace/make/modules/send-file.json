@@ -1,0 +1,53 @@
+{
+  "name": "send-file",
+  "label": "Send a File / Document",
+  "description": "Send a document or file to a WhatsApp number via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/media",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "type": "DOCUMENT",
+      "mediaUrl": "{{parameters.fileUrl}}",
+      "fileName": "{{parameters.fileName}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "fileUrl",
+      "type": "url",
+      "label": "File URL",
+      "help": "Publicly accessible URL of the file (PDF, DOCX, XLSX, etc.)",
+      "required": true
+    },
+    {
+      "name": "fileName",
+      "type": "text",
+      "label": "File Name",
+      "help": "Display name for the file (e.g. invoice.pdf)",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "gareen-engine",
+  "label": "Gareen Engine",
+  "version": 1,
+  "theme": "#10b981",
+  "language": "en",
+  "countries": ["all"],
+  "connection": "api-key",
+  "description": "Connect to your self-hosted Gareen Engine WhatsApp gateway to send messages, media, and receive incoming events.",
+  "modules": [
+    "send-text",
+    "send-image",
+    "send-file",
+    "send-audio",
+    "send-location",
+    "send-poll",
+    "get-health",
+    "list-queue",
+    "watch-messages"
+  ]
+}

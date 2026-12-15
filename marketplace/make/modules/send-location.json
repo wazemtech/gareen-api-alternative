@@ -1,0 +1,58 @@
+{
+  "name": "send-location",
+  "label": "Send a Location",
+  "description": "Send a GPS location pin via Gareen Engine.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/location",
+    "method": "POST",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}",
+      "content-type": "application/json"
+    },
+    "body": {
+      "to": "{{parameters.to}}",
+      "latitude": "{{parameters.latitude}}",
+      "longitude": "{{parameters.longitude}}",
+      "name": "{{parameters.locationName}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "phone",
+      "label": "Recipient Phone Number",
+      "help": "Phone number in international format without + (e.g. 923001234567)",
+      "required": true
+    },
+    {
+      "name": "latitude",
+      "type": "number",
+      "label": "Latitude",
+      "required": true
+    },
+    {
+      "name": "longitude",
+      "type": "number",
+      "label": "Longitude",
+      "required": true
+    },
+    {
+      "name": "locationName",
+      "type": "text",
+      "label": "Location Name",
+      "help": "Optional label for the map pin",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+.sidebar { position: sticky; top: 0; z-index: 40; height: 100dvh; width: 224px; flex: 0 0 auto; display: flex; flex-direction: column; background: var(--ui-surface); border-right: 1px solid var(--ui-line); padding: 22px 12px 12px; color: var(--ui-text); transition: width .18s; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 6px 25px; overflow: hidden; }
+.logo { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; background: var(--ui-success-bg); color: var(--ui-text); border-radius: 10px; }
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+.brandText { display: flex; flex-direction: column; gap: 4px; overflow: hidden; white-space: nowrap; }
+.brandText strong { font-size: 13px; font-weight: 600; color: var(--ui-text); text-overflow: ellipsis; overflow: hidden; }
+.brandText small { font-size: 10px; opacity: .55; }
+.sectionLabel { font-size: 9px; letter-spacing: 1.4px; color: var(--ui-muted); padding: 12px 12px 10px; }
+.links { display: flex; flex-direction: column; gap: 14px; overflow-y: auto; min-height: 0; padding-bottom: 16px; }
+.group { display: flex; flex-direction: column; gap: 2px; }
+.group .sectionLabel { text-transform: uppercase; padding-top: 0; }
+.sidebar[data-collapsed="true"] .group + .group { border-top: 1px solid var(--ui-line); padding-top: 12px; }
+.mobileBar, .mobileClose, .backdrop { display: none; }
+.sidebar:focus { outline: none; }
+.navLink, .collapseButton { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 39px; padding: 9px 12px; border-radius:var(--ui-radius-control); font-size: 12px; text-align: left; color: var(--ui-muted); text-decoration: none; background: transparent; border: none; cursor: pointer; white-space: nowrap; }
+.navLink svg, .collapseButton svg { flex-shrink: 0; opacity: .8; }
+.navLink:hover, .collapseButton:hover { background: var(--ui-hover); color: var(--ui-text); }
+.navLink[aria-current="page"] { background: rgba(139,92,246,.13); color: var(--ui-text); box-shadow: inset 2px 0 #8b5cf6; }
+.navLink[aria-current="page"] svg { color: #8b5cf6; opacity: 1; }
+.bottom { margin-top: auto; border-top: 1px solid var(--ui-line); padding-top: 10px; }
+.collapseButton { margin-bottom: 4px; }
+.sidebar[data-collapsed="true"] { width: 66px; padding-inline: 10px; }
+.sidebar[data-collapsed="true"] .brand { padding-inline: 6px; }
+.sidebar[data-collapsed="true"] .brandText, .sidebar[data-collapsed="true"] .sectionLabel, .sidebar[data-collapsed="true"] .navLink span, .sidebar[data-collapsed="true"] .collapseButton span { display: none; }
+.sidebar[data-collapsed="true"] .navLink, .sidebar[data-collapsed="true"] .collapseButton { justify-content: center; padding-inline: 0; }
+.sidebar a:focus-visible, .sidebar button:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .mobileBar { display:flex; align-items:center; gap:12px; height:54px; position:fixed; inset:0 0 auto; z-index:70; padding:0 16px; background:var(--ui-surface); border-bottom:1px solid var(--ui-line); color:var(--ui-text); font-size:13px; }
+  .mobileBar button { color:var(--ui-text); padding:6px; }
+  .sidebar, .sidebar[data-collapsed="true"] { position:fixed; inset:0 auto 0 0; z-index:90; width:244px; padding:22px 12px 12px; transform:translateX(-100%); visibility:hidden; transition:transform .18s, visibility .18s; }
+  .sidebar[data-mobile-open="true"] { transform:translateX(0); visibility:visible; }
+  .sidebar[data-collapsed="true"] .brandText { display:flex; }
+  .sidebar[data-collapsed="true"] .sectionLabel, .sidebar[data-collapsed="true"] .navLink span { display:block; }
+  .sidebar[data-collapsed="true"] .navLink { justify-content:flex-start; padding-inline:12px; }
+  .sidebar[data-collapsed="true"] .group + .group { border:0; padding-top:0; }
+  .collapseButton { display:none; }
+  .mobileClose { display:grid; place-items:center; position:absolute; top:12px; right:8px; width:26px; height:26px; color:var(--ui-text); }
+  .backdrop { display:block; position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.28); }
+}

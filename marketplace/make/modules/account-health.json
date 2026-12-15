@@ -1,0 +1,6 @@
+{
+  "name": "account-health", "label": "Get account health", "type": "action",
+  "communication": { "url": "{{connection.baseUrl}}/api/v1/health/instances/{{parameters.instanceId}}", "method": "GET", "headers": { "x-api-key": "{{connection.apiKey}}" } },
+  "parameters": [{ "name": "instanceId", "type": "text", "required": true }]
+}
+

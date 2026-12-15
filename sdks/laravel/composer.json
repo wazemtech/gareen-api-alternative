@@ -1,0 +1,7 @@
+{
+  "name": "gareen/laravel",
+  "description": "Laravel integration for Gareen Engine",
+  "autoload": { "psr-4": { "Gareen\\Laravel\\": "src/" } },
+  "require": { "php": ">=8.1", "illuminate/support": "^10|^11|^12", "gareen/sdk": "^1.0" },
+  "extra": { "laravel": { "providers": ["Gareen\\Laravel\\GareenServiceProvider"] } }
+}

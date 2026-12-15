@@ -1,0 +1,43 @@
+{
+  "name": "watch-messages",
+  "label": "Watch Incoming Messages",
+  "description": "Instantly triggers when Gareen Engine receives an incoming WhatsApp message or event.",
+  "type": "instant_trigger",
+  "connection": "api-key",
+  "webhook": {
+    "method": "POST",
+    "response": {
+      "status": 200,
+      "body": {
+        "accepted": true
+      }
+    }
+  },
+  "output": [
+    {
+      "name": "type",
+      "type": "text",
+      "label": "Event Type"
+    },
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID"
+    },
+    {
+      "name": "from",
+      "type": "text",
+      "label": "Sender Phone"
+    },
+    {
+      "name": "body",
+      "type": "text",
+      "label": "Message Body"
+    },
+    {
+      "name": "timestamp",
+      "type": "date",
+      "label": "Timestamp"
+    }
+  ]
+}

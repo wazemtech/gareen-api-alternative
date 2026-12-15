@@ -1,0 +1,6 @@
+{
+  "name": "send-message", "label": "Send a message", "type": "action",
+  "communication": { "url": "{{connection.baseUrl}}/api/v1/instances/{{parameters.instanceId}}/messages/text", "method": "POST", "headers": { "x-api-key": "{{connection.apiKey}}", "content-type": "application/json" }, "body": { "to": "{{parameters.to}}", "content": "{{parameters.content}}" } },
+  "parameters": [{ "name": "instanceId", "type": "text", "required": true }, { "name": "to", "type": "text", "required": true }, { "name": "content", "type": "text", "required": true }]
+}
+

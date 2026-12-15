@@ -1,0 +1,16 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { apiClient } from '../lib/api-client';
+import styles from './console/console.module.css';
+export function ChatTools({instanceId,chatId,onRefresh,requestAction}:{instanceId:string;chatId?:string;onRefresh:()=>void;requestAction?:{kind:string;sequence:number}}){
+  const [open,setOpen]=useState(false),[kind,setKind]=useState('poll'),[error,setError]=useState(''),[result,setResult]=useState<any>(null),[busy,setBusy]=useState(false),[text,setText]=useState(''),[extra,setExtra]=useState('');
+  useEffect(()=>{if(requestAction){setKind(requestAction.kind);setOpen(true);setError('');setResult(null)}},[requestAction]);
+  const run=async(e:React.FormEvent)=>{e.preventDefault();setBusy(true);setError('');setResult(null);try{let endpoint='',body:any={to:chatId};
+    if(kind==='poll'){endpoint='messages/poll';body={...body,message:text,options:extra.split('\n').map(s=>s.trim()).filter(Boolean)}}
+    if(kind==='contact'){endpoint='messages/contact';body={...body,contact:{firstName:text,phoneContact:extra}}}
+    if(kind==='location'){endpoint='messages/location';const[latitude,longitude]=extra.split(',').map(Number);if(!Number.isFinite(latitude)||!Number.isFinite(longitude))throw new Error('Enter latitude,longitude');body={...body,name:text,latitude,longitude}}
+    if(kind==='group'){endpoint='create-group';body={groupName:text,chatIds:extra.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean)}}
+    if(kind==='info'){endpoint='contacts/info';body={chatId}}
+    const r=await apiClient.post(`/instances/${instanceId}/${endpoint}`,body);setResult(r.data.data||r.data);onRefresh();if(kind!=='info'){setText('');setExtra('')}}catch(e:any){setError(e.response?.data?.error?.message||e.message)}finally{setBusy(false)}};
+  return <section><button className={styles.secondary} onClick={()=>setOpen(!open)} aria-expanded={open}>Chat tools</button>{open&&<form className={styles.form} style={{padding:16,border:'1px solid var(--ui-line)',borderRadius:16,marginTop:8,maxHeight:350,overflowY:'auto'}} onSubmit={run}><label className={styles.field}>Action<select value={kind} onChange={e=>{setKind(e.target.value);setText('');setExtra('');setResult(null)}}><option value="poll">Send poll</option><option value="contact">Share contact</option><option value="location">Send location</option><option value="group">Create group</option><option value="info">Contact details</option></select></label>{kind!=='info'&&<><label className={styles.field}>{kind==='poll'?'Question':kind==='group'?'Group name':'Name'}<input required value={text} onChange={e=>setText(e.target.value)}/></label><label className={styles.field}>{kind==='poll'?'Options (one per line)':kind==='group'?'Participant numbers/JIDs (one per line)':kind==='contact'?'Contact number':'Latitude,longitude'}<textarea required value={extra} onChange={e=>setExtra(e.target.value)} rows={3}/></label></>}{error&&<p role="alert">{error}</p>}<button className={styles.primary} disabled={busy||!instanceId||(kind!=='group'&&!chatId)}>{busy?'Working…':kind==='info'?'Fetch details':kind==='group'?'Create group':'Send'}</button>{result!==null&&<pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(result,null,2)}</pre>}</form>}</section>;
+}

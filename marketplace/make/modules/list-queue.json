@@ -1,0 +1,25 @@
+{
+  "name": "list-queue",
+  "label": "List Message Queue",
+  "description": "Retrieve the current pending message queue for a Gareen Engine instance.",
+  "type": "action",
+  "connection": "api-key",
+  "communication": {
+    "url": "{{connection.baseUrl}}/api/v1/operations/instances/{{parameters.instanceId}}/queue",
+    "method": "GET",
+    "headers": {
+      "x-api-key": "{{connection.apiKey}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "instanceId",
+      "type": "text",
+      "label": "Instance ID",
+      "required": true
+    }
+  ]
+}

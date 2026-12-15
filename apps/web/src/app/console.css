@@ -1,0 +1,43 @@
+/* Shared light controls for the developer console. Chat uses its own layout. */
+.console-page { --console-line:var(--ui-line); --console-muted:var(--ui-muted); font-family: "Segoe UI", Arial, sans-serif; color: var(--ui-text); }
+.console-page h1 { font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -.6px; }
+.console-page h1 > svg { display: none; }
+.console-page h1 > span { margin-left: 0; }
+.console-page h1 + p { color: var(--console-muted); font-size: 13px; line-height: 1.6; max-width: 680px; }
+.console-page h2, .console-page h3 { letter-spacing: -.15px; }
+.console-page .console-form > [data-ui="panel"] { border: 0; border-bottom: 1px solid var(--console-line); border-radius: 0; padding: 0 0 20px; }
+.console-page .console-form > [data-ui="panel"] > [data-ui="panel-heading"] { padding: 0 0 16px; }
+.console-page .console-form > [data-ui="panel"] > [data-ui="panel-content"] { padding: 0; }
+.console-page .api-reference [data-ui="panel"] { border: 0; border-top: 1px solid var(--console-line); border-radius: 0; padding: 24px 0 0; }
+.console-page .api-reference [data-ui="panel-heading"] > div { flex-wrap: wrap; gap: 10px; }
+.console-page .api-reference [data-ui="panel-heading"] svg { display: none; }
+.console-page .api-reference [data-ui="panel-heading"] h3 { margin-left: 0; }
+.console-page .api-reference [data-ui="badge"] { white-space: normal; overflow-wrap: anywhere; }
+.console-page [data-ui="panel"] { background-image: none; background-color: transparent; border-color: var(--console-line); box-shadow: none; backdrop-filter: none; border-radius:var(--ui-radius-panel); }
+.console-page :is(.rounded,.rounded-md,.rounded-lg).border { border-radius:var(--ui-radius-panel); }
+.console-page :is(button,a):is(.rounded,.rounded-md,.rounded-lg) { border-radius:var(--ui-radius-control); }
+/* A content-only panel owns its padding; don't pad both wrappers. */
+.console-page [data-ui="panel"]:has(> [data-ui="panel-content"]:only-child) { padding: 0; }
+.console-page [data-ui="panel"] > [data-ui="panel-heading"] + [data-ui="panel-content"] { padding: 0; }
+.console-page [data-ui="panel-heading"] h3 { font-size: 14px; line-height: 1.4; font-weight: 600; }
+.console-page [data-ui="panel-heading"] p { font-size: 12px; line-height: 1.6; color: var(--console-muted); }
+.console-page [data-ui="button"] { border-radius:var(--ui-radius-control); font-size: 12px; font-weight: 500; box-shadow: none; background-image: none; transition: background-color .15s, border-color .15s; }
+.console-page [data-ui="button"][data-variant="default"] { background: #8b5cf6; color: #fff; }
+.console-page [data-ui="button"][data-variant="default"]:hover { background: rgba(139,92,246,.85); }
+.console-page [data-ui="button"][data-variant="outline"], .console-page [data-ui="button"][data-variant="secondary"] { background: transparent; color: var(--ui-text); border: 1px solid var(--console-line); }
+.console-page [data-ui="button"][data-variant="destructive"] { background: transparent; color: var(--ui-text); border: 1px solid #8b5cf6; }
+.console-page [data-ui="button"]:hover:not(:disabled) { border-color: var(--ui-line-strong); }
+.console-page [data-ui="badge"] { background: transparent; color: var(--ui-text); border: 1px solid var(--console-line); border-radius:999px; font-size: 10px; font-weight: 500; box-shadow: none; }
+.console-page [data-ui="badge"][data-variant="success"] { background: var(--ui-success-bg); border-color: #1f3d2b; }
+.console-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),textarea,select) { background: var(--ui-surface); color: var(--ui-text); border-color: var(--ui-line-strong); border-radius:var(--ui-radius-control); box-shadow: none; font-size: 13px; }
+.console-page :is(input,textarea,select):focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; }
+.console-page .console-tabs { display: flex; gap: 20px; overflow-x: auto; border: 0; border-bottom: 1px solid var(--console-line); border-radius: 0; padding: 0; background: transparent; }
+.console-page .console-tabs > button { flex-shrink: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 11px 2px; background: transparent; color: var(--console-muted); box-shadow: none; font-size: 12px; font-weight: 500; }
+.console-page .console-tabs > button[aria-pressed="true"] { color: var(--ui-text); border-bottom-color: #8b5cf6; background: transparent; }
+.console-page .console-tabs > button > svg { display: none; }
+.console-page .console-tabs > button > span { margin-left: 0; }
+.console-page table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+.console-page th { font-weight: 500; font-size: 11px; color: var(--console-muted); white-space: nowrap; }
+.console-page th, .console-page td { padding: 14px 12px; border-bottom: 1px solid var(--console-line); }
+.console-page tr:hover td { background: var(--ui-hover); }
+@media (max-width: 640px) { .console-page { padding-top:76px; }.console-page h1 { font-size: 22px; }.console-page .console-tabs { gap: 16px; } main[data-chat="true"] { padding-top:66px; } }

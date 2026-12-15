@@ -1,0 +1,66 @@
+# Node modules
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+.next-stale-*/
+out/
+
+# Environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Local snapshots can contain real credentials and session data.
+gareen-project-snapshot-*.zip
+private-backups/
+
+# Scratch output can contain real account or message data.
+scratch/*.json
+WHATSAPP WEB/downloaded_assets/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE & Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Prisma
+packages/database/src/generated/
+
+# Docker volumes & local data
+data/
+pgdata/
+redisdata/
+
+# Additional Next.js cache variants, generated Prisma & tsbuildinfo
+.next-*/
+**/.next-*/
+apps/gateway/src/generated/
+*.tsbuildinfo

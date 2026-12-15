@@ -1,0 +1,46 @@
+{
+  "name": "gareen-api-alternative",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-performance, scalable WhatsApp Multi-Device Gateway & Protocol Engine",
+  "author": "Antigravity Engineering",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "connect:qr": "node scripts/connect-instance.mjs",
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:gateway": "npm run dev --workspace=@gareen/gateway",
+    "dev:worker": "npm run dev --workspace=@gareen/worker",
+    "dev:web": "npm run dev --workspace=@gareen/web",
+    "build": "npm run build --workspaces --if-present",
+    "build:packages": "npm run build --workspace=@gareen/shared && npm run build --workspace=@gareen/database",
+    "build:gateway": "npm run build --workspace=@gareen/gateway",
+    "build:worker": "npm run build --workspace=@gareen/worker",
+    "build:web": "npm run build --workspace=@gareen/web",
+    "start:gateway": "npm run start --workspace=@gareen/gateway",
+    "start:worker": "npm run start --workspace=@gareen/worker",
+    "start:web": "npm run start --workspace=@gareen/web",
+    "db:generate": "prisma generate --schema=packages/database/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=packages/database/prisma/schema.prisma",
+    "db:push": "prisma db push --schema=packages/database/prisma/schema.prisma",
+    "db:studio": "prisma studio --schema=packages/database/prisma/schema.prisma",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "pm2:start": "pm2 start deploy/ecosystem.config.js",
+    "pm2:stop": "pm2 stop deploy/ecosystem.config.js",
+    "pm2:restart": "pm2 restart deploy/ecosystem.config.js",
+    "pm2:logs": "pm2 logs",
+    "api:generate": "node scripts/generate-api-catalog.cjs"
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.10",
+    "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "node-cache": "^5.1.2"
+  }
+}

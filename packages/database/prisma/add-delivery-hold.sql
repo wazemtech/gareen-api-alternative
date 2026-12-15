@@ -1,0 +1,1 @@
+ALTER TABLE "instances" ADD COLUMN IF NOT EXISTS "holdDeliveryUntilReply" BOOLEAN NOT NULL DEFAULT false;

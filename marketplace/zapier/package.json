@@ -1,0 +1,21 @@
+{
+  "name": "gareen-engine",
+  "version": "1.0.0",
+  "description": "Gareen Engine is a self-hosted WhatsApp gateway for sending messages and receiving webhook events.",
+  "homepage": "https://github.com/waseemakramdev/gareen-engine",
+  "main": "index.js",
+  "scripts": {
+    "test": "zapier-platform test",
+    "deploy": "zapier-platform push",
+    "register": "zapier-platform register \"Gareen Engine\""
+  },
+  "dependencies": {
+    "zapier-platform-core": "17.9.1"
+  },
+  "devDependencies": {
+    "zapier-platform-cli": "^17.0.0"
+  },
+  "keywords": ["zapier", "whatsapp", "gareen", "messaging"],
+  "license": "MIT",
+  "author": "Waseem Akram"
+}

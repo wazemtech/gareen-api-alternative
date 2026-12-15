@@ -1,0 +1,43 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Install dependencies for Prisma and native modules
+RUN apk add --no-cache libc6-compat openssl
+
+# Copy root configurations
+COPY package.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/gateway ./apps/gateway
+
+# Install dependencies across monorepo
+RUN npm install
+
+# Generate Prisma Client
+WORKDIR /app/packages/database
+RUN npx prisma generate
+
+# Build packages and gateway
+WORKDIR /app
+RUN npm run build:packages
+RUN npm run build:gateway
+
+# -----------------------------------------------
+# Production Runner
+# -----------------------------------------------
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+ENV NODE_ENV=production
+
+RUN apk add --no-cache libc6-compat openssl
+
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/packages ./packages
+COPY --from=builder /app/apps/gateway/dist ./apps/gateway/dist
+COPY --from=builder /app/apps/gateway/package.json ./apps/gateway/package.json
+
+EXPOSE 4000
+
+CMD ["node", "apps/gateway/dist/server.js"]

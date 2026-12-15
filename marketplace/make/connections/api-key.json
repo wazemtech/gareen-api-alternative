@@ -1,0 +1,37 @@
+{
+  "type": "api",
+  "label": "Gareen Engine API Key",
+  "communication": {
+    "url": "{{parameters.baseUrl}}/api/v1/instances",
+    "method": "GET",
+    "headers": {
+      "x-api-key": "{{parameters.apiKey}}"
+    },
+    "response": {
+      "valid": {
+        "condition": "{{status}}",
+        "equals": 200
+      },
+      "error": {
+        "message": "{{body.error}}"
+      }
+    }
+  },
+  "parameters": [
+    {
+      "name": "baseUrl",
+      "type": "text",
+      "label": "Base URL",
+      "help": "The URL of your self-hosted Gareen Engine server (e.g. http://your-server:3001)",
+      "required": true,
+      "default": "https://api.your-domain.com"
+    },
+    {
+      "name": "apiKey",
+      "type": "password",
+      "label": "API Key",
+      "help": "Your Gareen Engine API key (set in your server environment variables)",
+      "required": true
+    }
+  ]
+}

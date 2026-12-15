@@ -1,0 +1,1301 @@
+{
+  "info": {
+    "_postman_id": "c1f7a28e-8914-4eb9-bc78-gareen-engine-full",
+    "name": "Gareen Engine - WhatsApp Cloud & Self-Hosted API (Green API Parity)",
+    "description": "Complete production Postman collection for Gareen Engine WhatsApp API. Provides 100% compatibility with Green API endpoints, including Group Control, Address Book extraction, Presence updates, Media decryption, Ephemeral messages, and Token rotation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "idInstance",
+      "value": "YOUR_INSTANCE_ID",
+      "type": "string"
+    },
+    {
+      "key": "apiToken",
+      "value": "YOUR_API_TOKEN",
+      "type": "string"
+    },
+    {
+      "key": "chatId",
+      "value": "923001234567@c.us",
+      "type": "string"
+    },
+    {
+      "key": "groupId",
+      "value": "120363023456789@g.us",
+      "type": "string"
+    },
+    {
+      "key": "messageId",
+      "value": "BAE5D8F9A1234567",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Instance & Diagnostics",
+      "item": [
+        {
+          "name": "Get State Instance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getStateInstance/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getStateInstance", "{{apiToken}}"]
+            },
+            "description": "Returns current authorization state of WhatsApp session (authorized, notAuthorized, starting, sleepMode)."
+          }
+        },
+        {
+          "name": "Get Device Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getDeviceInfo/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getDeviceInfo", "{{apiToken}}"]
+            },
+            "description": "Returns connected device telemetry."
+          }
+        },
+        {
+          "name": "Get WA Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getWaSettings/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getWaSettings", "{{apiToken}}"]
+            },
+            "description": "Returns the real connection platform, cached WhatsApp protocol version, pushName and avatar. Battery fields are null on linked multi-device sessions because WhatsApp does not expose that telemetry."
+          }
+        },
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getSettings/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getSettings", "{{apiToken}}"]
+            },
+            "description": "Returns instance configuration including webhook endpoints and secret."
+          }
+        },
+        {
+          "name": "Set Settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"webhookUrl\": \"https://your-crm.com/api/whatsapp-webhook\",\n  \"webhookUrlToken\": \"secret_token_123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/setSettings/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "setSettings", "{{apiToken}}"]
+            },
+            "description": "Updates webhook URL and webhook signature secret for the instance."
+          }
+        },
+        {
+          "name": "Update API Token (Rotate Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData && jsonData.result && jsonData.apiToken) {",
+                  "    pm.collectionVariables.set(\"apiToken\", jsonData.apiToken);",
+                  "    console.log(\"Saved newly rotated apiToken to collection variable: \" + jsonData.apiToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newApiToken\": \"replace_with_at_least_32_random_characters_1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/updateApiToken/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "updateApiToken", "{{apiToken}}"]
+            },
+            "description": "Rotates API token on-the-fly without restarting the WhatsApp session. The test script automatically saves the rotated token to the collection variable."
+          }
+        },
+        {
+          "name": "Get QR Code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/qr/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "qr", "{{apiToken}}"]
+            },
+            "description": "Returns Base64 PNG QR code image or direct image stream for pairing."
+          }
+        },
+        {
+          "name": "Get Pairing Code (Phone Number Link)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"923001234567\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getPairingCode/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getPairingCode", "{{apiToken}}"]
+            },
+            "description": "Requests an 8-digit WhatsApp Pairing Code for phone number linking without QR scanner."
+          }
+        },
+        {
+          "name": "Reboot Instance",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/reboot/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "reboot", "{{apiToken}}"]
+            },
+            "description": "Reboots the underlying WhatsApp socket worker process safely."
+          }
+        },
+        {
+          "name": "Logout Instance",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/logout/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "logout", "{{apiToken}}"]
+            },
+            "description": "Unlinks and logs out the connected device session."
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Messages Dispatch",
+      "item": [
+        {
+          "name": "Send Text Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"message\": \"Hello from Gareen WhatsApp Engine!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendMessage/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendMessage", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Send File By URL (Media/Document)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"urlFile\": \"https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf\",\n  \"fileName\": \"Statement.pdf\",\n  \"caption\": \"Monthly Invoice\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendFileByUrl/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendFileByUrl", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Send Buttons",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"message\": \"Please choose an option:\",\n  \"footer\": \"Gareen Support\",\n  \"buttons\": [\n    { \"buttonId\": \"btn1\", \"buttonText\": \"View Catalog\" },\n    { \"buttonId\": \"btn2\", \"buttonText\": \"Talk to Human\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendButtons/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendButtons", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Send Poll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"message\": \"How satisfied are you with our service?\",\n  \"options\": [\n    { \"optionName\": \"⭐⭐⭐⭐⭐ Excellent\" },\n    { \"optionName\": \"⭐⭐⭐ Good\" },\n    { \"optionName\": \"⭐ Poor\" }\n  ],\n  \"multipleAnswers\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendPoll/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendPoll", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Send Location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"latitude\": 24.8607,\n  \"longitude\": 67.0011,\n  \"nameLocation\": \"Karachi Head Office\",\n  \"address\": \"I.I. Chundrigar Road, Karachi, Pakistan\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendLocation/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendLocation", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Send Contact (vCard)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"contact\": {\n    \"phoneContact\": \"923001234567\",\n    \"firstName\": \"Waseem\",\n    \"lastName\": \"Developer\",\n    \"company\": \"Gareen Technologies\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendContact/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendContact", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Message Control & Forwarding",
+      "item": [
+        {
+          "name": "Forward Messages (Protocol Native)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"messages\": [\"{{messageId}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/forwardMessages/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "forwardMessages", "{{apiToken}}"]
+            },
+            "description": "Forwards messages across chats without needing to download and re-upload files."
+          }
+        },
+        {
+          "name": "Send Reaction (Emoji)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"idMessage\": \"{{messageId}}\",\n  \"reaction\": \"🔥\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendReaction/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendReaction", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Edit Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"idMessage\": \"{{messageId}}\",\n  \"message\": \"This message was updated via Gareen API!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/editMessage/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "editMessage", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Message (Revoke for Everyone)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"idMessage\": \"{{messageId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/deleteMessage/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "deleteMessage", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Read Chat (Blue Ticks)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/readChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "readChat", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Encrypted Media Downloader",
+      "item": [
+        {
+          "name": "Download Decrypted Media (by messageId)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageId\": \"{{messageId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/downloadFile/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "downloadFile", "{{apiToken}}"]
+            },
+            "description": "Decrypts WhatsApp inbound encrypted media message directly to binary buffer."
+          }
+        },
+        {
+          "name": "Download Media (Base64 JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"messageId\": \"{{messageId}}\",\n  \"format\": \"json\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/downloadFile/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "downloadFile", "{{apiToken}}"]
+            },
+            "description": "Decrypts media message and returns JSON with base64 payload and MIME type."
+          }
+        },
+        {
+          "name": "Download File (by downloadUrl)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"downloadUrl\": \"https://images.unsplash.com/photo-1579202673506-ca3ce28943ef\",\n  \"fileName\": \"sample.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/downloadFile/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "downloadFile", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Group Control & Administration",
+      "item": [
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"VIP Customers Club\",\n  \"chatIds\": [\"{{chatId}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/createGroup/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "createGroup", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Group Name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"groupName\": \"Elite Members Group 2026\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/updateGroupName/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "updateGroupName", "{{apiToken}}"]
+            },
+            "description": "Renames group subject programmatically using sock.groupUpdateSubject."
+          }
+        },
+        {
+          "name": "Set Group Picture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"urlFile\": \"https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/setGroupPicture/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "setGroupPicture", "{{apiToken}}"]
+            },
+            "description": "Sets group profile picture / avatar from an image URL."
+          }
+        },
+        {
+          "name": "Update Group Settings (Admins Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"announcement\": true,\n  \"locked\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/updateGroupSettings/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "updateGroupSettings", "{{apiToken}}"]
+            },
+            "description": "announcement: true (only admins send messages), locked: true (only admins edit info)."
+          }
+        },
+        {
+          "name": "Get Group Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getGroupData/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getGroupData", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Add Group Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"participantChatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/addGroupParticipant/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "addGroupParticipant", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Remove Group Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"participantChatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/removeGroupParticipant/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "removeGroupParticipant", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Set Group Admin (Promote)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"participantChatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/setGroupAdmin/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "setGroupAdmin", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Remove Group Admin (Demote)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"participantChatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/removeGroupAdmin/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "removeGroupAdmin", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Group Invite Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getGroupInviteLink/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getGroupInviteLink", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Leave Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/leaveGroup/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "leaveGroup", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Address Book & Chats Extraction",
+      "item": [
+        {
+          "name": "Get Contacts (Full Address Book)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getContacts/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getContacts", "{{apiToken}}"]
+            },
+            "description": "Extracts complete phone address book and active WhatsApp conversation contacts in JSON."
+          }
+        },
+        {
+          "name": "Get Chats (Conversations List)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getChats/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getChats", "{{apiToken}}"]
+            },
+            "description": "Extracts active chat conversations list with names, IDs, and last activity timestamps."
+          }
+        },
+        {
+          "name": "Get Avatar (Profile Picture CDN URL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getAvatar/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getAvatar", "{{apiToken}}"]
+            },
+            "description": "Returns direct WhatsApp CDN profile photo URL for any user or group."
+          }
+        },
+        {
+          "name": "Get Contact Info",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/getContactInfo/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "getContactInfo", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Check WhatsApp (Phone Number Verification)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phoneNumber\": \"923001234567\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/checkWhatsapp/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "checkWhatsapp", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Presence & Ephemeral Messages",
+      "item": [
+        {
+          "name": "Send Typing (Live Indicator)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"presence\": \"composing\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/sendTyping/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "sendTyping", "{{apiToken}}"]
+            },
+            "description": "Triggers 'typing...' or 'recording audio...' presence on WhatsApp for custom AI bots."
+          }
+        },
+        {
+          "name": "Stop Typing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/stopTyping/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "stopTyping", "{{apiToken}}"]
+            },
+            "description": "Stops the typing indicator on WhatsApp."
+          }
+        },
+        {
+          "name": "Set Disappearing Chat Messages",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"ephemeralExpiration\": 86400\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/setDisappearingChatMessages/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "setDisappearingChatMessages", "{{apiToken}}"]
+            },
+            "description": "Configures disappearing messages timer (0 = Off, 86400 = 24 Hours, 604800 = 7 Days, 7776000 = 90 Days)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Chat Organization & Modifiers",
+      "item": [
+        {
+          "name": "Archive Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/archiveChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "archiveChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Unarchive Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/unarchiveChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "unarchiveChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Pin Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/pinChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "pinChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Unpin Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/unpinChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "unpinChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Mute Chat (8 Hours)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\",\n  \"time\": 28800000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/muteChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "muteChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Unmute Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/unmuteChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "unmuteChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Clear Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/clearChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "clearChat", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chatId\": \"{{chatId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/deleteChat/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "deleteChat", "{{apiToken}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Webhook & Message Logs",
+      "item": [
+        {
+          "name": "Receive Notification (Long Polling)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/receiveNotification/{{apiToken}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "receiveNotification", "{{apiToken}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Notification Receipt",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/deleteNotification/{{apiToken}}/123456",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "deleteNotification", "{{apiToken}}", "123456"]
+            }
+          }
+        },
+        {
+          "name": "Last Incoming Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/lastIncomingMessages/{{apiToken}}?minutes=60",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "lastIncomingMessages", "{{apiToken}}"],
+              "query": [
+                {
+                  "key": "minutes",
+                  "value": "60"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Last Outgoing Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/waInstance{{idInstance}}/lastOutgoingMessages/{{apiToken}}?minutes=60",
+              "host": ["{{baseUrl}}"],
+              "path": ["waInstance{{idInstance}}", "lastOutgoingMessages", "{{apiToken}}"],
+              "query": [
+                {
+                  "key": "minutes",
+                  "value": "60"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. WhatsApp Status Marketing Engine",
+      "item": [
+        {
+          "name": "Publish Status Post (Text or Media)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"TEXT\",\n  \"text\": \"🔥 Flash Sale 50% Off Today Only! Visit our website.\",\n  \"backgroundColor\": \"#128C7E\",\n  \"font\": 2,\n  \"allContacts\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instances/{{idInstance}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "instances", "{{idInstance}}", "status"]
+            },
+            "description": "Publishes a status to WhatsApp broadcast without ban risk. Set type to 'TEXT', 'IMAGE', or 'VIDEO'."
+          }
+        },
+        {
+          "name": "Publish Media Status (Story Image/Video)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"IMAGE\",\n  \"mediaUrl\": \"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1080\",\n  \"caption\": \"New Arrivals in Stock! Limited Units Available.\",\n  \"allContacts\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instances/{{idInstance}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "instances", "{{idInstance}}", "status"]
+            },
+            "description": "Publishes an Image or Video Story to WhatsApp broadcast without ban risk."
+          }
+        },
+        {
+          "name": "Get Instance Status Posts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/instances/{{idInstance}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "instances", "{{idInstance}}", "status"]
+            },
+            "description": "Returns recent status posts published or scheduled for this instance."
+          }
+        },
+        {
+          "name": "Send Text Status (Direct Endpoint)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": \"{{idInstance}}\",\n  \"text\": \"🔥 Direct flash sale announcement!\",\n  \"backgroundColor\": \"#075E54\",\n  \"font\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sendTextStatus",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sendTextStatus"]
+            },
+            "description": "Direct endpoint to post text status/story."
+          }
+        },
+        {
+          "name": "Send Media Status (Direct Endpoint)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": \"{{idInstance}}\",\n  \"mediaUrl\": \"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1080\",\n  \"caption\": \"Direct media status post\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sendMediaStatus",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "sendMediaStatus"]
+            },
+            "description": "Direct endpoint to post media status/story."
+          }
+        }
+      ]
+    }
+  ]
+}

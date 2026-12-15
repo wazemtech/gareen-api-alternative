@@ -1,0 +1,5 @@
+{
+  "name": "watch-events", "label": "Watch Gareen events", "type": "instant_trigger",
+  "webhook": { "method": "POST", "response": { "status": 200, "body": { "accepted": true } } }
+}
+
